@@ -1,0 +1,118 @@
+# Justfile - Project commands
+# Usage: just <command>
+# Install: https://github.com/casey/just
+#
+# For full template with all sections:
+#   cp ~/.claude/skills/justfile-creation/templates/full.just ./Justfile
+#
+# For language-specific examples, see:
+#   ~/.claude/skills/justfile-creation/SKILL.md
+
+set shell := ["bash", "-uc"]
+set dotenv-load
+
+# Default: show available commands
+default:
+    @just --list
+
+# === BUILD ===
+
+# Build the project
+build:
+    @echo "TODO: Add build command"
+    # npm run build
+    # cargo build
+    # go build ./...
+    # cmake --build build
+
+# Clean build artifacts
+clean:
+    @echo "TODO: Add clean command"
+
+# === QUALITY ===
+
+# Run linter
+lint:
+    @echo "TODO: Add lint command"
+    # npm run lint
+    # cargo clippy -- -D warnings
+    # ruff check .
+    # golangci-lint run
+
+# Type check
+typecheck:
+    @echo "TODO: Add typecheck command"
+    # npx tsc --noEmit
+    # mypy .
+
+# Format code
+format:
+    @echo "TODO: Add format command"
+    # npx prettier --write .
+    # cargo fmt
+    # ruff format .
+    # go fmt ./...
+
+# === TESTING ===
+
+# Run all tests
+test *args:
+    @echo "TODO: Add test command"
+    # npm test {{args}}
+    # cargo test {{args}}
+    # pytest {{args}}
+    # go test ./... {{args}}
+
+# Run tests with coverage
+test-cov:
+    @echo "TODO: Add coverage command"
+
+# === CI/CD ===
+
+# Full quality check (tentacles run this before commit)
+check: build lint typecheck test
+    @echo "All checks passed!"
+
+# Quick check (no tests)
+check-quick: build lint typecheck
+    @echo "Quick checks passed!"
+
+# === DEVELOPMENT ===
+
+# Start development server/mode
+dev:
+    @echo "TODO: Add dev command"
+
+# Install dependencies
+install:
+    @echo "TODO: Add install command"
+
+# === OCTOPUS ===
+
+# Show tentacle status
+octopus-status:
+    @bash ~/.claude/skills/octopus-dev/scripts/status.sh
+
+# Spawn a tentacle (worktrees in .worktrees/)
+# Usage: just octopus-spawn t1-api "src/api/" "API routes"
+octopus-spawn id scope description="":
+    @bash ~/.claude/skills/octopus-dev/scripts/spawn-tentacle.sh {{id}} "{{scope}}" "{{description}}"
+
+# Merge a tentacle
+octopus-merge id:
+    @bash ~/.claude/skills/octopus-dev/scripts/merge-tentacle.sh {{id}}
+
+# Check for stale tentacles
+octopus-stale hours="2":
+    @bash ~/.claude/skills/octopus-dev/scripts/check-stale.sh {{hours}}
+
+# List all worktrees
+octopus-list:
+    @git worktree list
+    @echo ""
+    @ls -la .worktrees/ 2>/dev/null || echo "No .worktrees/ directory"
+
+# Cleanup a merged tentacle
+octopus-cleanup id:
+    git worktree remove .worktrees/{{id}}
+    git branch -d feature/tentacle-{{id}}

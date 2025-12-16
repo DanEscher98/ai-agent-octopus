@@ -1,0 +1,36 @@
+# Build artifacts
+build/
+dist/
+target/
+*.o
+*.so
+*.dylib
+
+# Dependencies
+node_modules/
+venv/
+.venv/
+__pycache__/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Temporary files
+*.tmp
+.tmp/
+
+# Test coverage
+coverage/
+.coverage
+htmlcov/
